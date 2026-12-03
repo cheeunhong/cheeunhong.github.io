@@ -1,6 +1,6 @@
 'use client';
 
-const DEFAULT_COLOR = '#64748b';
+const DEFAULT_COLOR = '#2563eb';
 
 export default function PublicationVenueLine({ paper, venueColors = {}, onVenueClick, className = '' }) {
   const tag = paper.venueTag || paper.venue;

@@ -38,7 +38,7 @@
       year={2025}
     }
 
-- title: "Diversity, Plausibility, and Difficulty: Dynamic Data-Free Quantization"
+- title: "Difficulty, Diversity, and Plausibility: Dynamic Data-Free Quantization"
   authors: Cheeun Hong*, Sungyong Baik*, Junghun Oh, Kyoung Mu Lee
   venue: Winter Conference on Applications of Computer Vision
   venue_tag: WACV
@@ -46,13 +46,13 @@
   month: February
   selected: true
   preview: cover_dynadfq.png
-  pdf: https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10943763
+  pdf: https://openaccess.thecvf.com/content/WACV2025/papers/Hong_Difficulty_Diversity_and_Plausibility_Dynamic_Data-Free_Quantization_WACV_2025_paper.pdf
   topics: [Quantization, Data-Free, Dynamic Inference]
   summary: >-
     The first dynamic data-free quantization: synthesizes plausibly difficult images with soft labels so a network learns to adapt its bit-width to each input.
   bibtex: |
     @inproceedings{hong2025ddpq,
-      title={Diversity, Plausibility, and Difficulty: Dynamic Data-Free Quantization},
+      title={Difficulty, Diversity, and Plausibility: Dynamic Data-Free Quantization},
       author={Hong, Cheeun and Baik, Sungyong and Oh, Junghun and Lee, Kyoung Mu},
       booktitle={Winter Conference on Applications of Computer Vision (WACV)},
       year={2025}

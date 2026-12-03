@@ -4,7 +4,7 @@ import { useState } from 'react';
 import PageHeader from '@/components/PageHeader';
 import PaperCard from '@/components/PaperCard';
 
-const DEFAULT_VENUE_COLOR = '#94a3b8';
+const DEFAULT_VENUE_COLOR = '#2563eb';
 
 function FilterToggle({ open, onClick, controls, short, long }) {
     return (
