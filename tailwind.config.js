@@ -4,6 +4,8 @@ module.exports = {
         './pages/**/*.{js,ts,jsx,tsx,mdx}',
         './components/**/*.{js,ts,jsx,tsx,mdx}',
         './app/**/*.{js,ts,jsx,tsx,mdx}',
+        // Bio markdown can use classes such as about-place / about-more.
+        './content/**/*.md',
     ],
     theme: {
         extend: {

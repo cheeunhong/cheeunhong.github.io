@@ -15,6 +15,9 @@ function TimelineColumn({ id, label, items }) {
         {items.map(item => (
           <li key={`${item.title}-${item.period}`} className="timeline-item">
             <span className="timeline-period">{item.period}</span>
+            <span className="timeline-logo" aria-hidden="true">
+              {item.logo ? <img src={item.logo} alt="" loading="lazy" /> : <span>{item.logoText || item.org.charAt(0)}</span>}
+            </span>
             <div className="min-w-0">
               <h3>{item.title}</h3>
               <p className="timeline-org">
@@ -86,8 +89,8 @@ export default function HomePage() {
               )}
             </AboutCopy>
             <div className="hero-actions">
-              <a href="/publications" className="primary-link">View publications <span aria-hidden="true">&#8599;</span></a>
-              {profile.cv && <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="secondary-link" aria-label="Curriculum vitae"><span className="hidden sm:inline">Curriculum vitae</span><span className="sm:hidden">CV</span> <span aria-hidden="true">&#8599;</span></a>}
+              <a href="/publications" className="primary-link">View publications</a>
+              {profile.cv && <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="secondary-link">View CV</a>}
             </div>
           </div>
           <div className="profile-aside">
@@ -108,12 +111,12 @@ export default function HomePage() {
               {news.map(item => {
                 const external = item.url?.startsWith('http');
                 return <article key={`${item.date}-${item.title}`} className="news-item">
-                  <time>{item.date}</time>
+                  <time>{item.displayDate}</time>
                   <div className="news-content">
                     <h3>{item.title}</h3>
                     <div className="news-detail">
                       {item.descriptionHtml && <p dangerouslySetInnerHTML={{ __html: item.descriptionHtml }} />}
-                      {item.url && <a href={item.url} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{item.link_label || 'Read more'} <span aria-hidden="true">&#8599;</span></a>}
+                      {item.url && <a className="news-link" href={item.url} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{item.link_label || 'Read more'}</a>}
                     </div>
                   </div>
                 </article>;

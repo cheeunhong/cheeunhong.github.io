@@ -1,19 +1,22 @@
 import './globals.css';
-import { Inter, Outfit } from 'next/font/google';
+import { IBM_Plex_Sans } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Particles from '@/components/Particles';
 import ScrollToTop from '@/components/ScrollToTop';
 import Navigation from '@/components/Navigation';
 import { getProfile } from '@/lib/content';
 
-const inter = Inter({
+// IBM Plex Sans for both body and headings (the CSS variables keep their old names).
+const plexBody = IBM_Plex_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
   display: 'swap',
 });
 
-const outfit = Outfit({
+const plexHeading = IBM_Plex_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-outfit',
   display: 'swap',
 });
@@ -22,7 +25,7 @@ const siteDescription = 'Cheeun Hong is a postdoctoral researcher at CISPA Helmh
 
 export const metadata = {
   title: {
-    default: 'Cheeun Hong — Efficient AI Researcher',
+    default: 'Cheeun Hong',
     template: '%s | Cheeun Hong',
   },
   description: siteDescription,
@@ -30,7 +33,7 @@ export const metadata = {
   authors: [{ name: 'Cheeun Hong' }],
   metadataBase: new URL('https://cheeunhong.github.io'),
   openGraph: {
-    title: 'Cheeun Hong — Efficient AI Researcher',
+    title: 'Cheeun Hong',
     description: siteDescription,
     type: 'website',
     locale: 'en_US',
@@ -38,7 +41,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Cheeun Hong — Efficient AI Researcher',
+    title: 'Cheeun Hong',
     description: siteDescription,
     images: ['/prof_pic.jpg'],
   },
@@ -56,7 +59,7 @@ export default function RootLayout({ children }) {
   const social = profile.social || {};
 
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${plexBody.variable} ${plexHeading.variable}`}>
       <body className="font-sans bg-bg text-text min-h-screen flex flex-col antialiased">
         <Particles className="desktop-particles" />
         <a href="#main-content" className="skip-link">Skip to content</a>
@@ -65,13 +68,9 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <footer className="site-footer text-sm text-text-muted">
-          <div className="site-container py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p>© {new Date().getFullYear()} {profile.name}.</p>
-            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-              {profile.email && <a href={`mailto:${profile.email}`} className="hover:text-accent transition-colors">Email</a>}
-              {social.scholar && <a href={social.scholar} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Google Scholar</a>}
-              {social.linkedin && <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">LinkedIn</a>}
-            </div>
+          <div className="site-container py-8 text-right">
+            {/* The site is static, so this is the date of the last build/deploy. */}
+            <p>Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
           </div>
         </footer>
         {process.env.NEXT_PUBLIC_GA_ID && (

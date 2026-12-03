@@ -1,17 +1,25 @@
 # Shown on the home page under "Education", top to bottom in this order.
-# `detail` and `note` (shown on its own line below) accept inline markdown, e.g. [link text](https://...).
+# `detail` (what you did) and `note` (shown on its own line below) accept inline markdown,
+# e.g. [link text](https://...).
+# `logo`: image file inside public/logos/ (e.g. logo: snu.png). Until one is set, `logo_text` is shown instead.
 - title: Integrated MS - Ph.D. in Electrical and Computer Engineering
   org: Seoul National University
+  logo: snu.png
+  logo_text: SNU
   location: Korea
   period: Mar 2020 – Aug 2026
   note: "Supervisor: Prof. [Kyoung Mu Lee](https://cv.snu.ac.kr/index.php/kmlee/)"
 
 - title: Exchange Student in Computer Science
   org: University of Applied Sciences and Arts Northwestern Switzerland (FHNW)
+  logo: fhnw.png
+  logo_text: FHNW
   location: Switzerland
   period: Fall 2017
 
 - title: B.S. in Electrical and Computer Engineering
   org: Seoul National University
+  logo: snu.png
+  logo_text: SNU
   location: Korea
   period: Mar 2015 – Feb 2020
