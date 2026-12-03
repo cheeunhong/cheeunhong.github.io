@@ -1,19 +1,24 @@
 # Newest items are shown first (sorted by date). The home page shows the latest 5.
 # `description` accepts inline markdown, e.g. [link text](https://...).
+# `short` is an optional shorter description shown by the page-compression demo.
 - date: October 2026
   title: Joining CISPA as a Postdoctoral Researcher
   description: I joined the [Relational ML group](https://relationalml.github.io) at CISPA Helmholtz Center, working on efficient LLMs and multi-agent systems.
+  short: Joined the [Relational ML group](https://relationalml.github.io) at CISPA.
 
 - date: August 2026
   title: Completed my Ph.D.
   description: I received the Distinguished Dissertation Award from Seoul National University.
+  short: Received the Distinguished Dissertation Award.
 
 - date: December 2025
   title: SneakPeek released on arXiv
   description: Future-guided instructional streaming video generation, from my internship at Meta.
+  short: Streaming instructional video generation.
   url: https://arxiv.org/abs/2512.13019
   link_label: View paper
 
 - date: June 2025
   title: Joining Meta as a Research Scientist Intern
   description: I will be working at Meta Superintelligence Labs (MSL) in Zurich.
+  short: MSL, Zurich.

@@ -57,17 +57,19 @@ export default function PaperCard({ paper, venueColors, coauthors, selfName, onV
                         <>
                             {showSummary && (
                                 <div className="mt-2 rounded-r-lg border-l-2 border-accent/30 bg-accent/[0.035] px-3 py-2 sm:hidden" onClick={(e) => e.stopPropagation()}>
-                                    <p className="paper-summary leading-relaxed">{paper.summary}</p>
+                                    <p className={`paper-summary leading-relaxed ${paper.summaryShort ? 'txt-full' : ''}`}>{paper.summary}</p>
+                                    {paper.summaryShort && <p className="paper-summary leading-relaxed txt-short">{paper.summaryShort}</p>}
                                 </div>
                             )}
-                            <div className="mt-2 hidden min-w-0 items-start gap-1.5 sm:flex">
+                            <div className="paper-tldr mt-2 hidden min-w-0 items-start gap-1.5 sm:flex">
                                 <span className="mt-0.5 shrink-0 text-accent/60" title="TL;DR">
                                     <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path strokeLinecap="round" strokeWidth="1.7" d="M5 6h14M5 10h10M5 14h13M5 18h8" />
                                     </svg>
                                     <span className="sr-only">TL;DR</span>
                                 </span>
-                                <p className="paper-summary min-w-0 leading-relaxed">{paper.summary}</p>
+                                <p className={`paper-summary min-w-0 leading-relaxed ${paper.summaryShort ? 'txt-full' : ''}`}>{paper.summary}</p>
+                                {paper.summaryShort && <p className="paper-summary min-w-0 leading-relaxed txt-short">{paper.summaryShort}</p>}
                             </div>
                         </>
                     )}

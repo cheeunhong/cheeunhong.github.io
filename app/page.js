@@ -1,6 +1,7 @@
 import { getAboutContent, getSelectedPapers, getVenueColors, getCoauthors, getProfile, getNews, getExperience, getEducation } from '@/lib/content';
 import AboutCopy from '@/components/AboutCopy';
 import PaperCard from '@/components/PaperCard';
+import CompressionDemo from '@/components/CompressionDemo';
 
 import icons from '@/components/SocialIcons';
 
@@ -24,7 +25,7 @@ function TimelineColumn({ id, label, items }) {
                 {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.org}</a> : item.org}
                 {item.location && <span className="timeline-location"> · {item.location}</span>}
               </p>
-              {item.detailHtml && <p className="timeline-detail" dangerouslySetInnerHTML={{ __html: item.detailHtml }} />}
+              {item.detailHtml && <p className="timeline-detail cmp-drop-4" dangerouslySetInnerHTML={{ __html: item.detailHtml }} />}
               {item.noteHtml && <p className="timeline-detail timeline-note" dangerouslySetInnerHTML={{ __html: item.noteHtml }} />}
             </div>
           </li>
@@ -35,7 +36,7 @@ function TimelineColumn({ id, label, items }) {
 }
 
 export default function HomePage() {
-  const { data: about, htmlContent } = getAboutContent();
+  const { data: about, htmlContent, conciseHtml, minimalHtml } = getAboutContent();
   const selectedPapers = getSelectedPapers();
   const venueColors = getVenueColors();
   const coauthors = getCoauthors();
@@ -83,7 +84,7 @@ export default function HomePage() {
                 </p>
               )}
             </div>
-            <AboutCopy html={htmlContent}>
+            <AboutCopy html={htmlContent} conciseHtml={conciseHtml} minimalHtml={minimalHtml}>
               {keywords.length > 0 && (
                 <p className="about-keywords"><span>Keywords</span> {keywords.join(' · ')}</p>
               )}
@@ -94,7 +95,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="profile-aside">
-            <img src="/prof_pic.jpg" alt={profile.name || 'Profile'} width="512" height="512" fetchPriority="high" className="profile-photo" />
+            <img src="/prof_pic.jpg" alt={profile.name || 'Profile'} width="512" height="512" fetchPriority="high" className="profile-photo" data-cmp-portrait />
             <div className="profile-socials" aria-label="Contact and research profiles">
               {profile.email && <a href={`mailto:${profile.email}`} aria-label="Email" title="Email">{icons.email}</a>}
               {Object.entries(social).map(([key, url]) => url && icons[key] && (
@@ -103,6 +104,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <CompressionDemo />
 
         {news.length > 0 && (
           <section className="news-section" aria-labelledby="news-heading">
@@ -115,7 +118,8 @@ export default function HomePage() {
                   <div className="news-content">
                     <h3>{item.title}</h3>
                     <div className="news-detail">
-                      {item.descriptionHtml && <p dangerouslySetInnerHTML={{ __html: item.descriptionHtml }} />}
+                      {item.descriptionHtml && <p className={item.shortHtml ? 'txt-full' : 'cmp-drop-4'} dangerouslySetInnerHTML={{ __html: item.descriptionHtml }} />}
+                      {item.shortHtml && <p className="txt-short cmp-drop-4" dangerouslySetInnerHTML={{ __html: item.shortHtml }} />}
                       {item.url && <a className="news-link" href={item.url} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{item.link_label || 'Read more'}</a>}
                     </div>
                   </div>

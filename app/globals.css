@@ -236,3 +236,74 @@
     scroll-behavior: auto;
   }
 }
+
+/* ---- "Try compressing this page" demo ---- */
+.compress-section { margin-top: 36px; padding: 18px 20px 16px; border: 1px solid #dbe2ec; border-radius: 10px; background: #f4f7fc; }
+.compress-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.compress-head h2 { font-size: 15px; font-weight: 600; color: #1e2636; }
+.compress-head p { margin-top: 2px; font-size: 12.5px; color: #5f6b7e; }
+.compress-badge { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; background: #e3ebfb; color: #1d4ed8; font-size: 11px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.compress-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 14px; }
+.compress-slider { flex: 1 1 280px; min-width: 0; }
+.compress-slider input[type="range"] { width: 100%; height: 6px; appearance: none; -webkit-appearance: none; border-radius: 999px; cursor: pointer; background: linear-gradient(to right, #2563eb var(--fill), #d5deeb var(--fill)); }
+.compress-slider input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid #2563eb; }
+.compress-slider input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid #2563eb; }
+.compress-slider input[type="range"]:focus-visible { outline: 2px solid #93b4f5; outline-offset: 4px; }
+.compress-ticks { display: flex; justify-content: space-between; margin-top: 6px; }
+.compress-ticks button { padding: 0; border: 0; background: none; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: #8a94a6; cursor: pointer; }
+.compress-ticks button.is-active { color: #2563eb; }
+.compress-buttons { display: flex; gap: 8px; }
+.compress-apply, .compress-reset { min-height: 40px; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; }
+.compress-apply { background: #2563eb; color: #fff; }
+.compress-apply:hover { background: #1d4ed8; }
+.compress-apply:disabled { background: #6b93ec; cursor: progress; }
+.compress-reset { background: #fff; color: #1e2636; border: 1px solid #dbe2ec; }
+.compress-reset:hover { background: #eef1f5; }
+.compress-progress { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 12px; color: #4b5568; }
+.compress-bar { flex: 0 0 160px; height: 4px; overflow: hidden; border-radius: 999px; background: #dbe2ec; }
+.compress-bar span { display: block; height: 100%; background: #2563eb; transition: width .05s linear; }
+.compress-result { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 9px 12px; border: 1px solid #bfe3cf; border-radius: 8px; background: #effaf3; color: #1f6b45; font-size: 12.5px; line-height: 1.5; }
+.compress-result svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+.compress-result strong { font-weight: 600; }
+.compress-section + .news-section { margin-top: 36px; }
+@media (max-width: 639px) {
+  .compress-section { margin-top: 28px; padding: 16px; }
+  .compress-buttons { width: 100%; }
+  .compress-apply { flex: 1; }
+  .compress-bar { flex-basis: 100px; }
+}
+
+/* Level 1 (FP16): prune decorative elements. */
+html.cmp-1 .desktop-particles,
+html.cmp-1 .section-label::after,
+html.cmp-1 .paper-card .bg-gradient-to-r { display: none !important; }
+html.cmp-1 .paper-card, html.cmp-1 .paper-card *, html.cmp-1 .profile-photo { box-shadow: none !important; }
+html.cmp-1 .profile-photo { border-radius: 0; }
+/* Level 2 (INT8): simpler animations. */
+html.cmp-2 *, html.cmp-2 *::before, html.cmp-2 *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+html.cmp-2 .paper-preview:hover { transform: none !important; }
+/* Shorter text variants: txt-full until INT4, txt-short from INT4 (txt-mid: INT4 only), txt-tiny at INT2. */
+:root .txt-short, :root .txt-tiny { display: none; }
+html.cmp-3 .txt-full { display: none; }
+html.cmp-3 .txt-short { display: revert; }
+html.cmp-3 .news-item p.txt-short { display: inline; }
+html.cmp-4 .txt-mid, html.cmp-4 .cmp-drop-4 { display: none !important; }
+html.cmp-4 .txt-tiny { display: revert; }
+.about-copy .txt-short p + p, .about-copy .txt-tiny p + p { margin-top: 10px; }
+/* Level 3 (INT4): compact layout. */
+html.cmp-3 .about-copy { margin-top: 14px; }
+html.cmp-3 .hero-actions { margin-top: 14px; }
+html.cmp-3 .compress-section { margin-top: 20px; }
+html.cmp-3 .news-section, html.cmp-3 .timeline-section { margin-block: 20px 24px; padding-top: 16px; gap: 10px; }
+html.cmp-3 .compress-section + .news-section { margin-top: 20px; }
+html.cmp-3 .news-item, html.cmp-3 .timeline-item { padding-block: 6px; }
+html.cmp-3 .timeline-column { gap: 10px; }
+html.cmp-3 .selected-papers { gap: 10px; }
+html.cmp-3 .paper-card .paper-body { padding: 10px; gap: 12px; }
+html.cmp-3 .paper-actions { padding: 6px 10px; }
+/* Level 4 (INT2): compact text. */
+html.cmp-4 body { letter-spacing: -.012em; }
+html.cmp-4 .about-copy { font-size: 14.5px; line-height: 1.5; }
+html.cmp-4 .about-copy p + p { margin-top: 8px; }
+html.cmp-4 .news-detail, html.cmp-4 .timeline-detail { line-height: 1.4; }
+html.cmp-4 .paper-card .paper-title { font-size: 16px; }
